@@ -11,7 +11,7 @@ const pair = (setCookie) => setCookie.split(';')[0];
 const attributes = (setCookie) => new Set(setCookie.split(';').slice(1).map((part) => part.trim().toLowerCase()));
 const store = createStore({ now });
 const make = (options = {}) => m.createStaffAccess({ records: store, env, settings, now, ...options });
-const request = (headers) => new Request('https://studio.example.com/api/v1/staff/gift-cards/X', { headers });
+const request = (headers) => new Request('https://shop.example.com/api/v1/staff/gift-cards/X', { headers });
 
 // Settings: defaults, unrendered placeholders, rendered text and refusals.
 const defaults = m.settingsFrom({});

@@ -3,7 +3,7 @@
 ## For the agent
 Select this component for the staff-access slot of every web shop. Leave the variable and cookie names at their defaults unless another application on the same domain uses them. Set `adminPin`, `staffPin` and `sessionSecret` from the recipe's PIN and signing secret reference questions, and leave `staffPin` unset when the shop has no staff role (staff checks then pass for the admin only). The deployment must expose the referenced secrets under the environment variable names `adminPinVariable`, `staffPinVariable` and `sessionSecretVariable` give. Connect `records` to the shop's records store, and the provided `staff-access` to the application.
 
-- Select package `pkg:clod/com.clodhub/staff-access` version `0.2.0`.
+- Select package `pkg:clod/com.clodhub/staff-access` version `0.3.0`.
 - Settings to configure:
   - `adminPinVariable` (string, environment; optional; default `ADMIN_PIN`)
   - `staffPinVariable` (string, environment; optional; default `STAFF_PIN`)

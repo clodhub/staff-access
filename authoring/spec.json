@@ -1,6 +1,6 @@
 {
   "name": "staff-access",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "sourceRevision": "219d7dc979278f850fe0efd83c5e11eee26c3217",
   "title": "Staff access",
   "description": "PIN sign-in for a shop's admin and staff roles, recognised afterwards by signed sessions as cookies or bearer tokens; wrong PINs limited per client in a records store; closed whenever a PIN or the session secret is unset or a session is missing, altered or expired.",
@@ -222,13 +222,13 @@
     {
       "reference": {
         "name": "pkg:clod/com.clodhub/staff-access-class",
-        "version": "1.0.0",
-        "digest": "091b5794c718fb3b99cc4a78df8048473ccb8bab05c1ccdbe1dbd24f9901f23c"
+        "version": "1.1.0",
+        "digest": "bff439efa37754071c9188b93847bdb2a268ce2b3fd793040258ece35198c8a2"
       },
       "descriptor": {
         "format": 3,
         "name": "pkg:clod/com.clodhub/staff-access-class",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "title": "Staff access",
         "summary": "PIN sign-in for a shop's admin and staff roles with signed sessions as cookies or bearer tokens, wrong PINs counted in a records store, closed whenever a PIN, the secret or the session is missing or wrong",
         "category": "people-and-accounts/permissions",
@@ -290,7 +290,7 @@
         "inventory": [
           {
             "path": "classes/staff-access-class/check.mjs",
-            "digest": "fe6e490f3f8470abeeb0003faf2dbfba006a0cbecc15788c7ce2f7117ba446e9"
+            "digest": "b43df31458843426bd85dd6e259dce4bbee90f03f6bd3612b4b2865f52ac1f31"
           },
           {
             "path": "classes/staff-access-class/records.ts",
@@ -340,8 +340,8 @@
   "implements": [
     {
       "name": "pkg:clod/com.clodhub/staff-access-class",
-      "version": "1.0.0",
-      "digest": "091b5794c718fb3b99cc4a78df8048473ccb8bab05c1ccdbe1dbd24f9901f23c"
+      "version": "1.1.0",
+      "digest": "bff439efa37754071c9188b93847bdb2a268ce2b3fd793040258ece35198c8a2"
     }
   ],
   "release": {

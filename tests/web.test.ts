@@ -19,7 +19,7 @@ function make(options: Omit<StaffAccessOptions, "records"> & { records?: StaffAc
   const records = options.records ?? createStore({ now: options.now });
   return createStaffAccess({ env, ...options, records });
 }
-const bearer = (token: string) => new Request("https://studio.example.com/api/v1/staff/members/X", { headers: { authorization: `Bearer ${token}` } });
+const bearer = (token: string) => new Request("https://shop.example.com/api/v1/staff/members/X", { headers: { authorization: `Bearer ${token}` } });
 
 test("the settings template names only plain settings and renders to the defaults", async () => {
   assert.deepEqual(placeholders(template).sort(),
@@ -76,15 +76,15 @@ test("the token is also a bearer token: Authorization decides alone, other reque
   assert.equal(await access.requestAllows(bearer(staff.token), "staff"), true);
   assert.equal(await access.requestAllows(bearer(staff.token), "admin"), false);
   assert.equal(await access.requestAllows(bearer(admin.token), "staff"), true);
-  const both = new Request("https://studio.example.com/", { headers: { authorization: `bearer  ${staff.token}`, cookie: pair(admin.setCookie) } });
+  const both = new Request("https://shop.example.com/", { headers: { authorization: `bearer  ${staff.token}`, cookie: pair(admin.setCookie) } });
   assert.equal(await access.requestRole(both), "staff");
   assert.equal(await access.requestRole(bearer("not-a-token")), null);
-  assert.equal(await access.requestRole(new Request("https://studio.example.com/", { headers: { authorization: `Bearer ${admin.token}x`, cookie: pair(admin.setCookie) } })), null);
+  assert.equal(await access.requestRole(new Request("https://shop.example.com/", { headers: { authorization: `Bearer ${admin.token}x`, cookie: pair(admin.setCookie) } })), null);
   // A password the host asks for (Basic) leaves the cookies to decide.
-  const behindPassword = new Request("https://studio.example.com/", { headers: { authorization: "Basic b3duZXI6cGFzcw==", cookie: pair(admin.setCookie) } });
+  const behindPassword = new Request("https://shop.example.com/", { headers: { authorization: "Basic b3duZXI6cGFzcw==", cookie: pair(admin.setCookie) } });
   assert.equal(await access.requestRole(behindPassword), "admin");
   assert.equal(await access.requestRole({ headers: new Headers({ cookie: pair(staff.setCookie) }) }), "staff");
-  assert.equal(await access.requestRole(new Request("https://studio.example.com/")), null);
+  assert.equal(await access.requestRole(new Request("https://shop.example.com/")), null);
 });
 
 test("a wrong PIN, a missing one and one of another type all give 401 INVALID_PIN", async () => {
@@ -252,7 +252,7 @@ test("custom variable and cookie names, the server environment by default, and l
   }
   const access = make();
   await assert.rejects(access.login("owner" as "admin", "x"), RangeError);
-  await assert.rejects(access.requestAllows(new Request("https://studio.example.com/"), "owner" as "admin"), RangeError);
+  await assert.rejects(access.requestAllows(new Request("https://shop.example.com/"), "owner" as "admin"), RangeError);
   assert.throws(() => access.configured("manager" as "staff"), RangeError);
 });
 
